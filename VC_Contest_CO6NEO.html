@@ -1,0 +1,546 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VC-CONTEST WEB VER 3.2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #AFE1AF; /* Verde claro marino */
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .subtitle {
+            text-align: center;
+            font-style: italic;
+            margin-top: -15px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .config-section, .qso-section {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #qsoList {
+            margin-top: 20px;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-family: monospace;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .actions {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .delete-btn {
+            background-color: #e74c3c;
+        }
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+        .timestamp {
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            font-family: monospace;
+            border: 1px solid #ddd;
+        }
+        .monospace {
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>VC-CONTEST WEB VER 3.2</h1>
+        <h3 class="subtitle">Creado por CO6NEO para concurso EL TAMARINDO 2025</h3>
+        <h2>Registrador de QSOs y Generador de CABRILLO</h2>
+        
+        <div class="config-section">
+            <h3>Configuración del Concurso</h3>
+            
+            <div class="form-group">
+                <label for="callsign">Indicativo:</label>
+                <input type="text" id="callsign" value="CO6NEO" class="monospace">
+            </div>
+            
+            <div class="form-group">
+                <label for="contest">Concurso:</label>
+                <input type="text" id="contest" value="EL TAMARINDO" class="monospace">
+            </div>
+            
+            <div class="form-group">
+                <label for="categoryOperator">Categoría Operador:</label>
+                <select id="categoryOperator" class="monospace">
+                    <option value="SINGLE-OP" selected>SINGLE-OP</option>
+                    <option value="MULTI-OP">MULTI-OP</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="categoryBand">Banda:</label>
+                <select id="categoryBand" class="monospace">
+                    <option value="2m" selected>2m</option>
+                    <option value="70cm">70cm</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="categoryMode">Modo:</label>
+                <select id="categoryMode" class="monospace">
+                    <option value="FM" selected>FM</option>
+                    <option value="SSB">SSB</option>
+                    <option value="CW">CW</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="categoryPower">Potencia:</label>
+                <select id="categoryPower" class="monospace">
+                    <option value="LOW" selected>LOW</option>
+                    <option value="HIGH">HIGH</option>
+                    <option value="QRP">QRP</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="categoryStation">Estación:</label>
+                <select id="categoryStation" class="monospace">
+                    <option value="FIXED" selected>FIXED</option>
+                    <option value="PORTABLE">PORTABLE</option>
+                    <option value="MOBILE">MOBILE</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="qso-section">
+            <h3>Registrar Nuevo QSO</h3>
+            
+            <div class="form-group">
+                <label for="frequency">Frecuencia (MHz):</label>
+                <input type="text" id="frequency" value="145.550" placeholder="Ej: 145.550" class="monospace">
+            </div>
+            
+            <div class="form-group">
+                <label for="callsignContact">Indicativo Contactado:</label>
+                <input type="text" id="callsignContact" placeholder="Ej: CM6NEY" class="monospace">
+            </div>
+            
+            <div class="form-group">
+                <label for="sentRst">Reporte enviado (RST):</label>
+                <input type="text" id="sentRst" value="59" class="monospace">
+            </div>
+            
+            <div class="form-group">
+                <label for="sentSerial">Sigla de Municipio enviado (SK):</label>
+                <input type="text" id="sentSerial" value="SK" class="monospace">
+            </div>
+            
+            <div class="form-group">
+                <label for="receivedRst">Reporte recibido (RST):</label>
+                <input type="text" id="receivedRst" value="59" class="monospace">
+            </div>
+            
+            <div class="form-group">
+                <label for="receivedSerial">Sigla de Municipio recibido:</label>
+                <input type="text" id="receivedSerial" placeholder="Ej: SK." class="monospace">
+            </div>
+            
+            <button id="addQso">Añadir QSO</button>
+            <button id="clearForm">Limpiar Formulario</button>
+        </div>
+        
+        <div id="qsoList">
+            <h3>QSOs Registrados</h3>
+            <table id="qsoTable">
+                <thead>
+                    <tr>
+                        <th>Fecha/Hora</th>
+                        <th>Frec.</th>
+                        <th>Modo</th>
+                        <th>Indicativo</th>
+                        <th>Enviado</th>
+                        <th>Recibido</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="qsoTableBody">
+                    <!-- QSOs se añadirán aquí -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="actions">
+            <button id="exportCabrillo">Exportar Cabrillo</button>
+            <button id="importLog">Importar Log</button>
+            <input type="file" id="fileInput" accept=".log,.txt" style="display: none;">
+            <button id="clearLog" class="delete-btn">Borrar Todo</button>
+        </div>
+        
+        <div id="previewSection" style="margin-top: 30px;">
+            <h3>Vista Previa del Archivo Cabrillo</h3>
+            <pre id="cabrilloPreview">START-OF-LOG: 3.0
+CALLSIGN: CO6NEO
+CONTEST: EL TAMARINDO
+CATEGORY-OPERATOR: SINGLE-OP
+CATEGORY-BAND: 2m
+CATEGORY-MODE: FM
+CATEGORY-POWER: LOW
+CATEGORY-STATION: FIXED
+CLAIMED-SCORE:
+CREATED-BY: HTML-CABRILLO-LOGGER-BY-CO6NEO</pre>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos del DOM
+            const callsignInput = document.getElementById('callsign');
+            const contestInput = document.getElementById('contest');
+            const categoryOperatorInput = document.getElementById('categoryOperator');
+            const categoryBandInput = document.getElementById('categoryBand');
+            const categoryModeInput = document.getElementById('categoryMode');
+            const categoryPowerInput = document.getElementById('categoryPower');
+            const categoryStationInput = document.getElementById('categoryStation');
+            const frequencyInput = document.getElementById('frequency');
+            const callsignContactInput = document.getElementById('callsignContact');
+            const sentRstInput = document.getElementById('sentRst');
+            const sentSerialInput = document.getElementById('sentSerial');
+            const receivedRstInput = document.getElementById('receivedRst');
+            const receivedSerialInput = document.getElementById('receivedSerial');
+            const addQsoButton = document.getElementById('addQso');
+            const clearFormButton = document.getElementById('clearForm');
+            const exportButton = document.getElementById('exportCabrillo');
+            const importButton = document.getElementById('importLog');
+            const fileInput = document.getElementById('fileInput');
+            const clearLogButton = document.getElementById('clearLog');
+            const qsoTableBody = document.getElementById('qsoTableBody');
+            const cabrilloPreview = document.getElementById('cabrilloPreview');
+            
+            // Datos iniciales
+            let qsos = JSON.parse(localStorage.getItem('contestQsos')) || [];
+            
+            // Función para guardar configuración
+            function saveConfig() {
+                localStorage.setItem('contestConfig', JSON.stringify({
+                    callsign: callsignInput.value.trim(),
+                    contest: contestInput.value.trim(),
+                    categoryOperator: categoryOperatorInput.value,
+                    categoryBand: categoryBandInput.value,
+                    categoryMode: categoryModeInput.value,
+                    categoryPower: categoryPowerInput.value,
+                    categoryStation: categoryStationInput.value
+                }));
+                updatePreview();
+            }
+            
+            // Función para añadir QSO
+            addQsoButton.addEventListener('click', function() {
+                const frequency = frequencyInput.value.trim();
+                const callsignContact = callsignContactInput.value.trim().toUpperCase();
+                const sentRst = sentRstInput.value.trim();
+                const sentSerial = sentSerialInput.value.trim().toUpperCase();
+                const receivedRst = receivedRstInput.value.trim();
+                const receivedSerial = receivedSerialInput.value.trim().toUpperCase();
+                
+                // Validación
+                if (!frequency || !callsignContact || !sentRst || !sentSerial || !receivedRst || !receivedSerial) {
+                    alert('Por favor completa todos los campos obligatorios');
+                    return;
+                }
+                
+                // Obtener fecha y hora actual en UTC
+                const now = new Date();
+                const dateStr = now.toISOString().split('T')[0];
+                const timeStr = now.toISOString().split('T')[1].substring(0, 5).replace(':', '');
+                
+                // Crear objeto QSO
+                const qso = {
+                    id: Date.now(),
+                    date: dateStr,
+                    time: timeStr,
+                    frequency: frequency,
+                    mode: categoryModeInput.value,
+                    callsignContact: callsignContact,
+                    sentRst: sentRst,
+                    sentSerial: sentSerial,
+                    receivedRst: receivedRst,
+                    receivedSerial: receivedSerial,
+                    timestamp: now.getTime()
+                };
+                
+                // Añadir a la lista
+                qsos.push(qso);
+                saveQsos();
+                renderQsoTable();
+                clearQsoForm();
+                updatePreview();
+                
+                callsignContactInput.focus();
+            });
+            
+            // Función para limpiar formulario de QSO
+            function clearQsoForm() {
+                callsignContactInput.value = '';
+                receivedSerialInput.value = '';
+                callsignContactInput.focus();
+            }
+            
+            clearFormButton.addEventListener('click', clearQsoForm);
+            
+            // Función para renderizar la tabla de QSOs
+            function renderQsoTable() {
+                qsoTableBody.innerHTML = '';
+                
+                // Ordenar QSOs por fecha/hora (más reciente primero)
+                qsos.sort((a, b) => b.timestamp - a.timestamp);
+                
+                qsos.forEach(qso => {
+                    const row = document.createElement('tr');
+                    row.dataset.id = qso.id;
+                    
+                    row.innerHTML = `
+                        <td class="monospace">${qso.date} ${qso.time}</td>
+                        <td class="monospace">${qso.frequency}</td>
+                        <td class="monospace">${qso.mode}</td>
+                        <td class="monospace">${qso.callsignContact}</td>
+                        <td class="monospace">${qso.sentRst} ${qso.sentSerial}</td>
+                        <td class="monospace">${qso.receivedRst} ${qso.receivedSerial}</td>
+                        <td><button class="delete-btn" data-id="${qso.id}">Eliminar</button></td>
+                    `;
+                    
+                    qsoTableBody.appendChild(row);
+                });
+                
+                // Añadir event listeners a los botones de eliminar
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const id = parseInt(this.dataset.id);
+                        qsos = qsos.filter(qso => qso.id !== id);
+                        saveQsos();
+                        renderQsoTable();
+                        updatePreview();
+                    });
+                });
+            }
+            
+            // Función para guardar QSOs
+            function saveQsos() {
+                localStorage.setItem('contestQsos', JSON.stringify(qsos));
+            }
+            
+            // Función para generar contenido Cabrillo con alineación exacta
+            function generateCabrilloContent() {
+                let content = `START-OF-LOG: 3.0\n`;
+                content += `CALLSIGN: ${callsignInput.value.trim().toUpperCase()}\n`;
+                content += `CONTEST: ${contestInput.value.trim()}\n`;
+                content += `CATEGORY-OPERATOR: ${categoryOperatorInput.value}\n`;
+                content += `CATEGORY-BAND: ${categoryBandInput.value}\n`;
+                content += `CATEGORY-MODE: ${categoryModeInput.value}\n`;
+                content += `CATEGORY-POWER: ${categoryPowerInput.value}\n`;
+                content += `CATEGORY-STATION: ${categoryStationInput.value}\n`;
+                content += `CLAIMED-SCORE:\n`;
+                content += `CREATED-BY: HTML-CABRILLO-LOGGER-BY-CO6NEO\n\n`;
+                
+                // Ordenar QSOs por fecha/hora (más antiguo primero)
+                const sortedQsos = [...qsos].sort((a, b) => a.timestamp - b.timestamp);
+                
+                // Añadir QSOs con alineación exacta
+                sortedQsos.forEach(qso => {
+                    const line = `QSO: ${qso.frequency.padStart(7)} ${qso.mode.padEnd(2)} ${qso.date} ${qso.time} ${callsignInput.value.trim().toUpperCase().padEnd(8)}       ${qso.sentRst}  ${qso.sentSerial.padEnd(4)}   ${qso.callsignContact.padEnd(8)}        ${qso.receivedRst}  ${qso.receivedSerial}`;
+                    content += line + '\n';
+                });
+                
+                content += `END-OF-LOG:`;
+                return content;
+            }
+            
+            // Función para actualizar la vista previa
+            function updatePreview() {
+                cabrilloPreview.textContent = generateCabrilloContent();
+            }
+            
+            // Función para exportar a formato Cabrillo (con nombre en mayúsculas)
+            exportButton.addEventListener('click', function() {
+                if (qsos.length === 0) {
+                    alert('No hay QSOs para exportar');
+                    return;
+                }
+                
+                const callsign = callsignInput.value.trim().toUpperCase();
+                if (!callsign) {
+                    alert('Por favor ingresa tu indicativo');
+                    return;
+                }
+                
+                const content = generateCabrilloContent();
+                const blob = new Blob([content], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${callsign}.LOG`;  // Nombre en formato INDICATIVO.LOG
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+            
+            // Función para importar log
+            importButton.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            fileInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const content = e.target.result;
+                    const lines = content.split('\n');
+                    const importedQsos = [];
+                    
+                    lines.forEach(line => {
+                        if (!line.trim()) return;
+                        
+                        if (line.startsWith('QSO:')) {
+                            const parts = line.trim().split(/\s+/);
+                            if (parts.length >= 10) {
+                                const now = new Date();
+                                importedQsos.push({
+                                    id: Date.now() + Math.floor(Math.random() * 1000),
+                                    date: parts[3],
+                                    time: parts[4],
+                                    frequency: parts[1],
+                                    mode: parts[2],
+                                    callsignContact: parts[8],
+                                    sentRst: parts[6],
+                                    sentSerial: parts[7].toUpperCase(),
+                                    receivedRst: parts[9],
+                                    receivedSerial: (parts[10] || '').toUpperCase(),
+                                    timestamp: now.getTime()
+                                });
+                            }
+                        }
+                    });
+                    
+                    if (importedQsos.length > 0) {
+                        if (confirm(`¿Importar ${importedQsos.length} QSO(s)? Se añadirán a los existentes.`)) {
+                            qsos = [...qsos, ...importedQsos];
+                            saveQsos();
+                            renderQsoTable();
+                            updatePreview();
+                        }
+                    } else {
+                        alert('No se encontraron QSOs válidos en el archivo');
+                    }
+                };
+                reader.readAsText(file);
+            });
+            
+            // Función para borrar todos los QSOs
+            clearLogButton.addEventListener('click', function() {
+                if (qsos.length === 0) {
+                    alert('No hay QSOs para borrar');
+                    return;
+                }
+                
+                if (confirm('¿Estás seguro de que quieres borrar TODOS los QSOs registrados?')) {
+                    qsos = [];
+                    saveQsos();
+                    renderQsoTable();
+                    updatePreview();
+                }
+            });
+            
+            // Manejar el evento Enter para facilitar el ingreso rápido
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    if (document.activeElement === receivedSerialInput) {
+                        addQsoButton.click();
+                    } else if (document.activeElement === callsignContactInput) {
+                        sentRstInput.focus();
+                    } else if (document.activeElement === sentRstInput) {
+                        sentSerialInput.focus();
+                    } else if (document.activeElement === sentSerialInput) {
+                        receivedRstInput.focus();
+                    } else if (document.activeElement === receivedRstInput) {
+                        receivedSerialInput.focus();
+                    }
+                }
+            });
+            
+            // Inicializar
+            renderQsoTable();
+            updatePreview();
+            
+            // Guardar configuración cuando cambia
+            [callsignInput, contestInput, categoryOperatorInput, categoryBandInput, 
+             categoryModeInput, categoryPowerInput, categoryStationInput].forEach(input => {
+                input.addEventListener('change', saveConfig);
+            });
+        });
+    </script>
+</body>
+</html>
